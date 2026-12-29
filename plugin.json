@@ -1,7 +1,7 @@
 {
   "id": "tailscale",
   "name": "Tailscale VPN (Rust)",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Tailscale VPN на Rust для YaJarvis: вход через Google или Auth key, Exit node, WireGuard, DERP, локальный SOCKS5-прокси и проверка связи.",
   "author": "mt0wa1ther",
   "homepage": "https://github.com/mt0wa1ther/tailscaleRust",
@@ -37,7 +37,15 @@
       "label": "Auth key (вход без браузера и Google)",
       "type": "password",
       "default": "",
-      "hint": "Если пусто — войдите через Google: нажмите «Подключить Tailscale» и откройте веб-страницу плагина из статуса или кнопку «Ссылка и адрес страницы входа».",
+      "hint": "Пустое поле не стирает сохранённый ключ (защита паролей панели). Для входа через Google без удаления ключа выключите переключатель «Использовать Auth key» ниже.",
+      "section": "Подключение"
+    },
+    {
+      "key": "use_authkey",
+      "label": "Использовать Auth key (выключите для входа через Google)",
+      "type": "bool",
+      "default": true,
+      "hint": "Если включено и ключ задан — вход по Auth key. Если выключено — ключ не передаётся движку, но остаётся сохранённым на будущее. После смены переключателя перезапустите плагин.",
       "section": "Подключение"
     },
     {

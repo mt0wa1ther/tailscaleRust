@@ -39,7 +39,11 @@ impl PluginSettings {
                 .unwrap_or(def)
         };
         Self {
-            authkey: m.get("authkey").and_then(|v| v.as_str()).unwrap_or("").trim().to_string(),
+            authkey: if m.get("use_authkey").and_then(|v| v.as_bool()).unwrap_or(true) {
+                m.get("authkey").and_then(|v| v.as_str()).unwrap_or("").trim().to_string()
+            } else {
+                String::new()
+            },
             server: if server.is_empty() { DEFAULT_SERVER.to_string() } else { server },
             hostname: if hostname.is_empty() { "yajarvis".to_string() } else { hostname },
             socks5_port: num_u64("socks5_port", 1080).min(65535) as u16,
@@ -694,6 +698,24 @@ impl Plugin for TailscalePlugin {
 
     fn stop(&self) {
         eprintln!("[tailscale-plugin] stop requested");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::PluginSettings;
+    use serde_json::{json, Map, Value};
+
+    #[test]
+    fn use_authkey_switch_keeps_saved_key_but_ignores_it_for_login() {
+        let mut map = Map::new();
+        map.insert("authkey".to_string(), Value::String("test-key".to_string()));
+        assert_eq!(PluginSettings::from_map(&map).authkey, "test-key");
+        map.insert("use_authkey".to_string(), json!(false));
+        let disabled = PluginSettings::from_map(&map);
+        assert!(disabled.authkey.is_empty());
+        map.insert("use_authkey".to_string(), json!(true));
+        assert_eq!(PluginSettings::from_map(&map).authkey, "test-key");
     }
 }
 
