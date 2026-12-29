@@ -1,0 +1,27 @@
+[package]
+name = "tailscale-jarvis-plugin"
+version = "1.1.4"
+edition = "2021"
+license = "MIT"
+authors = ["mt0wa1ther"]
+description = "YaJarvis native Rust plugin: Tailscale network (WireGuard, Google login, Exit node, DERP, SOCKS5)"
+
+[[bin]]
+name = "tailscale-rs"
+path = "src/main.rs"
+
+[dependencies]
+jarvis-plugin-sdk = { path = "vendor/jarvis-plugin-sdk", features = ["process"] }
+tailscale-rs = { path = "engine" }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "sync"] }
+anyhow = "1"
+if-addrs = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

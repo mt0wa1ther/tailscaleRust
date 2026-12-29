@@ -1,0 +1,7 @@
+/target/
+/dist/
+*.zip
+/SHA256SUMS
+/data/
+/tailscale-state.json
+*.log

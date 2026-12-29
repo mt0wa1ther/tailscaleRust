@@ -1,0 +1,101 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale VPN (Rust)",
+  "version": "1.1.4",
+  "description": "Tailscale VPN на Rust для YaJarvis: вход через Google или Auth key, Exit node, WireGuard, DERP, локальный SOCKS5-прокси и проверка связи.",
+  "author": "mt0wa1ther",
+  "homepage": "https://github.com/mt0wa1ther/tailscaleRust",
+  "kind": "rust",
+  "main": "tailscale-rs",
+  "arch": "arm64",
+  "api": 1,
+  "category": "system",
+  "icon": "shield",
+  "min_core": "0.11.0",
+  "provides": [
+    "commands",
+    "tools"
+  ],
+  "permissions": [
+    "commands",
+    "tools"
+  ],
+  "command_prefixes": [
+    "тейлскейл",
+    "tailscale"
+  ],
+  "settings": [
+    {
+      "key": "auto_connect",
+      "label": "Подключаться автоматически при запуске плагина",
+      "type": "bool",
+      "default": false,
+      "section": "Подключение"
+    },
+    {
+      "key": "authkey",
+      "label": "Auth key (вход без браузера и Google)",
+      "type": "password",
+      "default": "",
+      "hint": "Если пусто — войдите через Google: нажмите «Подключить Tailscale» и откройте веб-страницу плагина из статуса или кнопку «Ссылка и адрес страницы входа».",
+      "section": "Подключение"
+    },
+    {
+      "key": "server",
+      "label": "Координационный сервер",
+      "type": "text",
+      "default": "https://controlplane.tailscale.com",
+      "hint": "Оставьте официальный сервер для входа через Google. Для Headscale укажите URL своего сервера и Auth key.",
+      "section": "Подключение"
+    },
+    {
+      "key": "hostname",
+      "label": "Имя устройства в сети",
+      "type": "text",
+      "default": "yajarvis",
+      "section": "Подключение"
+    },
+    {
+      "key": "socks5_port",
+      "label": "Порт локального SOCKS5-прокси (0 — выключить)",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "default": 1080,
+      "hint": "Клиент слушает SOCKS5 на 127.0.0.1 этого порта. Через него можно ходить на Tailscale-адреса и имена устройств.",
+      "section": "Прокси"
+    },
+    {
+      "key": "exit_node",
+      "label": "Exit node (имя или IP, пусто — выкл.)",
+      "type": "text",
+      "default": "",
+      "hint": "Имя или IP устройства, разрешающего Exit node. Внешний трафик через SOCKS5 пойдёт через него, а адреса сети Tailscale — напрямую. Можно выбрать на веб-странице плагина.",
+      "section": "Exit Node"
+    },
+    {
+      "key": "login_web_port",
+      "label": "Порт веб-страницы входа и Exit node (0 — выкл.)",
+      "type": "number",
+      "min": 0,
+      "max": 65535,
+      "default": 18080,
+      "hint": "По умолчанию 18080: на телефоне в той же Wi-Fi сети откройте http://IP_колонки:18080 для входа в Google одной кнопкой и выбора Exit node.",
+      "section": "Страница входа"
+    }
+  ],
+  "actions": [
+    {
+      "id": "connect",
+      "label": "Подключить Tailscale"
+    },
+    {
+      "id": "status",
+      "label": "Статус сети"
+    },
+    {
+      "id": "login-url",
+      "label": "Ссылка и адрес страницы входа"
+    }
+  ]
+}
